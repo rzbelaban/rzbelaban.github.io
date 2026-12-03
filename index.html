@@ -1,1 +1,108 @@
-soon
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3fc9">
+<title>رز بلبن | قائمة الأسعار</title>
+<meta name="description" content="قائمة أسعار حلواني رز بلبن: قشطوطة، رز بلبن، كنافة، بسبوسة، جاتوه وتورت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231b3fc9'/%3E%3Ctext x='50' y='64' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif'%3Eرز%3C/text%3E%3C/svg%3E">
+<style>
+:root{--blue:#1b3fc9;--blue-d:#12299a;--blue-dd:#0b1a6b;--sky:#e8eeff;--line:rgba(27,63,201,.16);--ink:#0e1a52}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:#f6f8ff;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 70%,var(--blue-dd) 100%);color:#fff;text-align:center;padding:52px 18px 60px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#f6f8ff;clip-path:polygon(0 100%,0 60%,8% 30%,16% 60%,24% 25%,33% 60%,42% 28%,50% 60%,58% 25%,67% 60%,76% 30%,84% 60%,92% 28%,100% 60%,100% 100%)}
+.mark{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:30px;line-height:1;box-shadow:0 18px 40px -16px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.18)}
+.mark span{display:block;text-align:center}
+h1{margin:0;font-size:clamp(30px,6vw,46px);font-weight:900}
+.hero p{margin:8px 0 0;opacity:.85;font-size:15px}
+.search{display:flex;align-items:center;gap:10px;margin:22px auto 0;max-width:440px;background:#fff;border-radius:14px;padding:11px 16px;color:var(--ink)}
+.search input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;background:none;min-width:0;color:var(--ink)}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:11px 18px;background:rgba(246,248,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);font-family:inherit;font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px}
+.chip.on{background:var(--blue);color:#fff}
+.gh{display:flex;align-items:center;gap:12px;margin:38px 0 6px;font-weight:900;font-size:clamp(20px,3.4vw,26px);color:var(--blue)}
+.gh::after{content:"";flex:1;height:2px;background:linear-gradient(270deg,var(--blue),transparent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,41,154,.6);scroll-margin-top:64px}
+.card h2{margin:0;background:var(--blue);color:#fff;padding:12px 18px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2 small{font-size:11.5px;font-weight:600;opacity:.8;display:flex;gap:0}
+.card h2 small b{display:inline-block;width:56px;text-align:center;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{flex:1;font-weight:700;font-size:15.5px;line-height:1.5}
+.row .n em{display:block;font-style:normal;font-weight:400;font-size:12px;color:#51608f}
+.row .p{flex:none;width:56px;text-align:center;font-weight:900;font-size:16px;color:var(--blue-d)}
+.row.one .p{width:auto;min-width:54px;background:var(--sky);border-radius:9px;padding:2px 10px}
+.row.one .p i,.cur{font-style:normal;font-size:10px;font-weight:700;opacity:.65;margin-inline-start:3px}
+.row:hover{background:#f3f6ff}
+.note{padding:9px 18px 12px;font-size:12px;color:#51608f;border-top:1px dashed var(--line)}
+.empty{text-align:center;padding:50px 0;color:#51608f;display:none}
+.addr{margin:44px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 40px -30px rgba(18,41,154,.6)}
+.addr h3{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--blue)}
+.addr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.addr li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--sky);line-height:1.8;font-size:14.5px;font-weight:600}
+.addr .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:var(--blue)}
+@media(max-width:720px){.addr ol{grid-template-columns:1fr}}
+footer{text-align:center;padding:40px 18px 56px;color:#51608f;font-size:12.5px;line-height:1.9}
+footer b{color:var(--blue);font-weight:900}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.row .p{width:50px}.card h2 small b{width:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="mark"><span>رز<br>بلبن</span></div>
+  <h1>رز بلبن</h1>
+  <p>قائمة الأسعار · الأسعار بالجنيه المصري</p>
+  <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على صنف…" autocomplete="off"></div>
+</header>
+<nav class="chips" id="chips"></nav>
+<main class="wrap"><div id="main"></div><div class="addr"><h3>فروعنا</h3><ol><li><span class="n">1</span><span>امتداد عرابي - عزبه خيزه - بجوار سنترال البراجيل - البراجيل</span></li><li><span class="n">2</span><span>شارع 9 مساكن اسكندريه بلوك 1 - المقطم</span></li><li><span class="n">3</span><span>شارع ناهيا امام الدوليه للصيانه بجوار البنزينه بولاق الدكرور</span></li><li><span class="n">4</span><span>الـشـوربجي زنين بجـوار فـرع we</span></li></ol></div></main>
+<footer><b>رز بلبن</b><br>الأسعار بالجنيه المصري وقابلة للتغيير</footer>
+<script>
+const DATA = {"sections": [{"id": "qeshtota", "title": "قشطوطة", "g": "a", "t": "list", "rows": [["سادة", 65], ["كراميل", 70], ["مانجو", 80], ["نوتيلا", 75], ["لوتس", 80], ["بستاشيو", 100], ["مكسرات", 100], ["ميكس", 90], ["فواكه", 80]]}, {"id": "qeshtota-rz", "title": "قشطوطة رز بلبن", "g": "a", "t": "list", "rows": [["سادة", 75], ["كراميل", 80], ["مانجا", 90], ["نوتيلا", 85], ["لوتس", 90], ["بستاشيو", 110], ["مكسرات", 110], ["ميكس", 100], ["فواكه", 90]]}, {"id": "koshary", "title": "كشري حلو", "g": "a", "t": "cols", "h": ["صغير", "كبير"], "rows": [["نوتيلا أوريو", 40, 80], ["لوتس", 40, 85], ["بستاشيو", 50, 100], ["مانجو", 40, 80], ["ميكس خريطة", 45, 90], ["فواكه", 40, 80]]}, {"id": "fetta", "title": "الفتة الرايقة", "g": "a", "t": "list", "rows": [["نوتيلا أوريو", 80], ["لوتس", 85], ["بستاشيو", 100], ["مانجو", 85], ["فواكه", 90], ["ميكس خريطة", 95]]}, {"id": "rz", "title": "رز بلبن", "g": "a", "t": "list", "rows": [["سادة", 30], ["مانجو", 55], ["نوتيلا أوريو", 45], ["مكسرات", 55], ["بستاشيو", 60], ["فواكه", 50], ["ميكس خريطة", 50], ["قشطة", 45], ["بسبوسة", 50]]}, {"id": "farfousha", "title": "الفرفوشة", "g": "a", "t": "list", "rows": [["نوتيلا أوريو", 75], ["لوتس", 85], ["بستاشيو", 100], ["ميكس", 90], ["مانجو", 85], ["فواكه", 85]]}, {"id": "modala", "title": "المدلعة", "g": "a", "t": "list", "rows": [["مانجا", 85], ["نوتيلا", 85], ["ميكس", 90], ["لوتس", 95], ["بستاشيو", 100]]}, {"id": "ambaleh", "title": "الأمباليه", "g": "a", "t": "list", "rows": [["نوتيلا أوريو", 85], ["لوتس", 90], ["بستاشيو", 100], ["مانجو", 85], ["ميكس خريطة", 90], ["فواكه", 85]]}, {"id": "slanketeh", "title": "السلانكتيه", "g": "a", "t": "list", "rows": [["نوتيلا أوريو", 85], ["لوتس", 90], ["بستاشيو", 100], ["مانجو", 85], ["ميكس خريطة", 90], ["فواكه", 85]]}, {"id": "om-ali", "title": "طواجن أم علي", "g": "a", "t": "list", "rows": [["سادة", 45], ["مكسرات", 65], ["قشطة", 55], ["ميكس", 75]]}, {"id": "saada", "title": "طواجن السعادة", "g": "a", "t": "list", "rows": [["نوتيلا", 55], ["لوتس", 65], ["بستاشيو", 85], ["ميكس خريطة", 75]]}, {"id": "happy", "title": "هابي كيك", "g": "a", "t": "list", "rows": [["مانجا", 140], ["نوتيلا أوريو", 140], ["لوتس", 145], ["فواكه", 140], ["ميكس خريطة", 150]]}, {"id": "despacito", "title": "ديسباسيتو", "g": "a", "t": "list", "rows": [["نوتيلا أوريو", 90], ["لوتس", 95], ["بستاشيو", 115], ["ميكس خريطة", 100]]}, {"id": "wika", "title": "كيكة ويكا", "g": "a", "t": "list", "rows": [["نوتيلا", 85], ["لوتس", 90], ["بستاشيو", 100], ["ميكس خريطة", 95]]}, {"id": "crepe", "title": "كريب", "g": "a", "t": "list", "rows": [["كريب دبي", 100], ["كريب ماجنم", 120]]}, {"id": "bombs", "title": "القنابل", "g": "a", "t": "list", "rows": [["قنبلة الطاقة", 80], ["قنبلة المانجو", 80], ["الجريمة", 90], ["الكمين", 90], ["قنبلة دبي", 100]]}, {"id": "molten", "title": "مولتن كيك", "g": "a", "t": "list", "rows": [["مولتن كيك نوتيلا", 85], ["مولتن كيك لوتس", 90]]}, {"id": "shawarma", "title": "الشاورما", "g": "a", "t": "list", "rows": [["شاورما ريد", 110], ["شاورما فادج", 100]]}, {"id": "helw", "title": "الحلو من رز بلبن", "g": "a", "t": "list", "rows": [["كب مانجو صغير", 40], ["كب مانجو كبير", 80], ["كب موس", 50], ["البمبوظة", 100], ["تشيز بوم", 95], ["الفزعة شوكولاتة", 130], ["المتكندرة", 125], ["السنكوريتا", 125], ["خالتي ماتيلدا", 110], ["بظابيظو مانجو", 110], ["بظابيظو فراولة", 110], ["كيكة السحاب", 100], ["الهبة الصغيرة", 100], ["الهبة الكبيرة", 140], ["الكبسة", 100], ["لوكاكو صغيرة", 110], ["لوكاكو كبيرة", 250]]}, {"id": "extras", "title": "إضافات", "g": "a", "t": "list", "rows": [["نوتيلا", 25], ["لوتس", 30], ["بستاشيو", 50], ["مانجو", 25], ["مكسرات", 35], ["قشطة", 20], ["بسبوسة", 20]]}, {"id": "konafa", "title": "الكنافة", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["قشطة", 45, 90, 180], ["سادة", 50, 100, 200], ["نوتيلا", 55, 110, 220], ["لوتس", 60, 120, 240], ["مانجو", 60, 120, 240], ["المدلعة", 55, 110, 220], ["كريموه", 60, 120, 240], ["مكسرات", 80, 160, 320], ["بورمة", 75, 150, 300], ["أساور", 60, 120, 240], ["عسلية", 55, 110, 220], ["بلح", 55, 110, 220], ["بلوري", 60, 120, 240]], "note": null}, {"id": "basbousa", "title": "البسبوسة", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["سادة", 45, 90, 180], ["بندق", 65, 130, 260], ["شوكولاتة", 55, 110, 220], ["قشطة", 55, 110, 220], ["تركي", 55, 110, 220], ["لوتس", 60, 120, 240], ["بستاشيو", 70, 140, 280], ["هريسة", 45, 90, 180], ["بسيمة", 55, 110, 220]], "note": null}, {"id": "gelash", "title": "الجلاش", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["جلاش كريمة", 45, 90, 180], ["جلاش زنود", 50, 100, 200], ["جلاش سادة حجاب", 50, 100, 200], ["بقلاوة تركي", 75, 150, 300], ["بقلاوة نمورة", 55, 110, 220]], "note": null}, {"id": "eshta", "title": "قشطة", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["رموش", 50, 100, 200], ["عزيزة", 45, 90, 180], ["لينزا", 50, 100, 200], ["رواني", 50, 100, 200], ["مادلين", 55, 110, 220]], "note": null}, {"id": "zyout", "title": "الزيوت", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["بلح الشام", 40, 80, 160], ["صوابع زينب", 37, 75, 150], ["زلابية", 37, 75, 150], ["مشبك", 37, 75, 150], ["بلح قشطة", 55, 110, 220]], "note": null}, {"id": "nawaem", "title": "النواعم", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["كحك سادة", 45, 90, 180], ["كحك ملبن", 45, 90, 180], ["كحك عجوة", 45, 90, 180], ["كحك عين جمل", 60, 120, 240], ["بسكويت نشادر", 45, 90, 180], ["بسكويت برتقال", 45, 90, 180], ["بسكويت شوكولاتة", 45, 90, 180], ["بيتي فور", 60, 120, 240], ["كوكيز", 60, 120, 240], ["سابليه", 60, 120, 240], ["منين", 40, 80, 160, "سادة أو عجوة أو ملبن"], ["ميكس مشكل", 50, 100, 200], ["غريبة", 55, 110, 220]], "note": null}, {"id": "mishkal", "title": "المشكل", "g": "k", "t": "cols", "h": ["ربع", "نصف", "كيلو"], "rows": [["السادة", 45, 90, 180], ["الميكس", 55, 110, 220], ["اللوكس", 65, 130, 260]], "note": null}, {"id": "gateau", "title": "الجاتوه", "g": "g", "t": "list", "rows": [["قطعة الجاتوه لوكس", 27], ["قطعة الجاتوه سوبر لوكس", 30], ["قطعة الجاتوه سبيشال", 35], ["دستة الجاتوه لوكس", 324], ["دستة الجاتوه سوبر لوكس", 360], ["دستة الجاتوه سبيشال", 420], ["علبة أفراح", 35, "قطعة جاتوه + ميني بانيه + باتون ساليه + معلقة + منديل"], ["قطعة جاتوه أفراح", 20]]}, {"id": "torta", "title": "التورت", "g": "g", "t": "list", "rows": [["تورتة ميني", 140], ["تورتة مقاس 20", 270], ["تورتة مقاس 24", 370], ["تورتة مقاس 26", 410], ["تورتة مقاس 20×20", 450], ["تورتة مقاس 25×25", 550], ["تورتة قلب صغيرة", 275], ["تورتة قلب كبيرة", 375], ["تورتة لوكاكو صغيرة", 110], ["تورتة لوكاكو كبيرة", 250]]}, {"id": "torta-order", "title": "تورت الحجز", "g": "g", "t": "list", "rows": [["تورتة 30×30", 650], ["تورتة 30×40", 800], ["تورتة 40×40", 900], ["تورتة 40×60", 1500], ["تورتة ثلاث أدوار", 1450], ["إضافة صورة", 120]]}], "groups": [["a", "الحلويات والأطباق"], ["k", "بالوزن"], ["g", "الجاتوه والتورت"]]};
+const main=document.getElementById('main'), chips=document.getElementById('chips');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=s=>esc(s).replace(/(\d+×\d+)/g,'<bdi dir="ltr">$1</bdi>');
+function card(s){
+  let head='', rows='';
+  if(s.t==='cols'){
+    head=`<small>${s.h.map(h=>`<b>${h}</b>`).join('')}</small>`;
+    rows=s.rows.map(r=>{const nums=r.slice(1).filter(x=>typeof x==='number');const note=r.slice(1).find(x=>typeof x==='string');
+      return `<div class="row" data-name="${esc(r[0])}"><span class="n">${nm(r[0])}${note?`<em>${esc(note)}</em>`:''}</span>${nums.map(n=>`<span class="p">${n}</span>`).join('')}</div>`}).join('');
+  } else {
+    rows=s.rows.map(r=>`<div class="row one" data-name="${esc(r[0])}"><span class="n">${nm(r[0])}${r[2]?`<em>${esc(r[2])}</em>`:''}</span><span class="p">${r[1]}<i>ج.م</i></span></div>`).join('');
+  }
+  return `<section class="card" id="${s.id}" data-g="${s.g}"><h2><span>${s.title}</span>${head}</h2>${rows}</section>`;
+}
+let html='';
+DATA.groups.forEach(([g,t])=>{
+  html+=`<div class="gh" data-gh="${g}">${t}</div><div class="grid" data-grid="${g}">${DATA.sections.filter(s=>s.g===g).map(card).join('')}</div>`;
+});
+main.innerHTML=html+'<div class="empty" id="empty">مفيش صنف بالاسم ده</div>';
+chips.innerHTML=DATA.sections.map((s,i)=>`<button class="chip${i?'':' on'}" data-t="${s.id}">${s.title}</button>`).join('');
+const cs=[...chips.children];
+cs.forEach(c=>c.onclick=()=>{const el=document.getElementById(c.dataset.t);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-62,behavior:'smooth'})});
+const cards=[...document.querySelectorAll('.card')];
+addEventListener('scroll',()=>{const y=scrollY+100;let cur=cards[0];cards.forEach(c=>{if(c.offsetTop<=y||c.getBoundingClientRect().top+scrollY<=y)cur=c});
+ cs.forEach(c=>c.classList.toggle('on',c.dataset.t===cur.id));},{passive:true});
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim();let shown=0;
+  cards.forEach(c=>{const titleHit=v&&c.querySelector('h2 span').textContent.includes(v);let any=false;
+    c.querySelectorAll('.row').forEach(r=>{const h=!v||titleHit||r.dataset.name.includes(v);r.style.display=h?'':'none';if(h)any=true});
+    c.style.display=any?'':'none';if(any)shown++});
+  document.querySelectorAll('.grid').forEach(g=>{const vis=[...g.children].some(c=>c.style.display!=='none');g.style.display=vis?'':'none';g.previousElementSibling.style.display=vis?'':'none'});
+  document.getElementById('empty').style.display=shown?'none':'block';
+});
+</script>
+</body>
+</html>
