@@ -97,10 +97,10 @@ cs.forEach(c=>c.onclick=()=>{const el=document.getElementById(c.dataset.t);windo
 const cards=[...document.querySelectorAll('.card')];
 addEventListener('scroll',()=>{const y=scrollY+100;let cur=cards[0];cards.forEach(c=>{if(c.offsetTop<=y||c.getBoundingClientRect().top+scrollY<=y)cur=c});
  cs.forEach(c=>c.classList.toggle('on',c.dataset.t===cur.id));},{passive:true});
-document.getElementById('q').addEventListener('input',e=>{
+const NZ=s=>String(s).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652\u0640]/g,'').toLowerCase(); document.getElementById('q').addEventListener('input',e=>{
   const v=e.target.value.trim();let shown=0;
-  cards.forEach(c=>{const titleHit=v&&c.querySelector('h2 span').textContent.includes(v);let any=false;
-    c.querySelectorAll('.row').forEach(r=>{const h=!v||titleHit||r.dataset.name.includes(v);r.style.display=h?'':'none';if(h)any=true});
+  cards.forEach(c=>{const titleHit=v&&NZ(c.querySelector('h2 span').textContent).includes(NZ(v));let any=false;
+    c.querySelectorAll('.row').forEach(r=>{const h=!v||titleHit||NZ(r.dataset.name).includes(NZ(v));r.style.display=h?'':'none';if(h)any=true});
     c.style.display=any?'':'none';if(any)shown++});
   document.querySelectorAll('.grid').forEach(g=>{const vis=[...g.children].some(c=>c.style.display!=='none');g.style.display=vis?'':'none';g.previousElementSibling.style.display=vis?'':'none'});
   document.getElementById('empty').style.display=shown?'none':'block';
