@@ -61,6 +61,7 @@ footer b{color:var(--blue);font-weight:900}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .cred{margin-top:10px;font-size:11.5px;font-weight:600;color:#6b78a3;letter-spacing:.02em;direction:ltr}
 .cred a{color:var(--blue);text-decoration:none;font-weight:700;direction:ltr;unicode-bidi:isolate;padding:4px 2px;display:inline-block}
+.row .n .pn{font-style:normal;font-weight:600;color:#6b78a3;margin-inline-end:4px}
 </style>
 <!--PWA-START: installable app + offline cache. Remove this block, manifest.webmanifest and sw.js to undo.-->
 <link rel="manifest" href="manifest.webmanifest">
@@ -116,6 +117,16 @@ const DATA = {"sections": [{"id": "qeshtota", "title": "قشطوطة", "g": "a",
 const main=document.getElementById('main'), chips=document.getElementById('chips');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=s=>esc(s).replace(/(\d+×\d+)/g,'<bdi dir="ltr">$1</bdi>');
+/* اسم القسم قبل اسم الصنف (عرض فقط، الاسم المخزّن في الداتابيز ما بيتغيرش) */
+const SECPREFIX={'qeshtota':'قشطوطة','qeshtota-rz':'قشطوطة رز بلبن','koshary':'كشري','fetta':'فتة','rz':'رز بلبن','farfousha':'فرفوشة','modala':'مدلعة','ambaleh':'أمباليه','slanketeh':'سلانكتيه','om-ali':'طواجن أم علي','saada':'طواجن السعادة','happy':'هابي كيك','despacito':'ديسباسيتو','wika':'كيكة ويكا','konafa':'كنافة','basbousa':'بسبوسة','mishkal':'مشكل'};
+function secLabel(sid, raw){
+  const p=SECPREFIX[sid];
+  if(!p) return {pre:'', name:String(raw), full:String(raw)};
+  let t=String(raw);
+  if(sid==='mishkal') t=t.replace(/^ال/,'');
+  return {pre:p, name:t, full:p+' '+t};
+}
+const preHtml=L=>L.pre?`<i class="pn">${esc(L.pre)}</i>`:'';
 
 function centerChip(box, chip){
   if(!box||!chip) return;
@@ -128,10 +139,10 @@ function card(s){
   const phOf=i=>{const id=(s.ids||[])[i];return id&&PHOTO[id]?`<img class="ph" data-ph="${esc(id)}" alt="">`:''};
   if(s.t==='cols'){
     head=`<small>${s.h.map(h=>`<b>${h}</b>`).join('')}</small>`;
-    rows=s.rows.map((r,i)=>{const nums=r.slice(1).filter(x=>typeof x==='number');const note=r.slice(1).find(x=>typeof x==='string');
-      return `<div class="row" data-name="${esc(r[0])}">${phOf(i)}<span class="n">${nm(r[0])}${note?`<em>${esc(note)}</em>`:''}</span>${nums.map(n=>`<span class="p">${n}</span>`).join('')}</div>`}).join('');
+    rows=s.rows.map((r,i)=>{const nums=r.slice(1).filter(x=>typeof x==='number');const note=r.slice(1).find(x=>typeof x==='string');const L=secLabel(s.id,r[0]);
+      return `<div class="row" data-name="${esc(L.full)}">${phOf(i)}<span class="n">${preHtml(L)}${nm(L.name)}${note?`<em>${esc(note)}</em>`:''}</span>${nums.map(n=>`<span class="p">${n}</span>`).join('')}</div>`}).join('');
   } else {
-    rows=s.rows.map((r,i)=>`<div class="row one" data-name="${esc(r[0])}">${phOf(i)}<span class="n">${nm(r[0])}${r[2]?`<em>${esc(r[2])}</em>`:''}</span><span class="p">${r[1]}<i>ج.م</i></span></div>`).join('');
+    rows=s.rows.map((r,i)=>{const L=secLabel(s.id,r[0]);return `<div class="row one" data-name="${esc(L.full)}">${phOf(i)}<span class="n">${preHtml(L)}${nm(L.name)}${r[2]?`<em>${esc(r[2])}</em>`:''}</span><span class="p">${r[1]}<i>ج.م</i></span></div>`}).join('');
   }
   return `<section class="card" id="${s.id}" data-g="${s.g}"><h2><span>${s.title}</span>${head}</h2>${rows}</section>`;
 }
