@@ -18,7 +18,7 @@ self.addEventListener('fetch',e=>{
     e.respondWith((async()=>{
       const c=await caches.open(CACHE);
       try{
-        const res=await Promise.race([fetch(r),timeout(4000)]);
+        const res=await Promise.race([fetch(r,{cache:'no-store'}),timeout(4000)]);
         if(res&&res.ok) c.put('index.html',res.clone());
         return res;
       }catch(_){
