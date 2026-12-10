@@ -1,5 +1,5 @@
 // Cache version changes with every publish (BUILD is the hash of index.html).
-const BUILD='4488105810';
+const BUILD='p7c41d92';
 const CACHE='rzapp-'+BUILD;
 const CORE=['./','index.html','manifest.webmanifest'];
 self.addEventListener('install',e=>{
