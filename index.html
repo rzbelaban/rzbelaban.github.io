@@ -134,12 +134,14 @@ const main=document.getElementById('main'), chips=document.getElementById('chips
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=s=>esc(s).replace(/(\d+×\d+)/g,'<bdi dir="ltr">$1</bdi>');
 /* اسم القسم قبل اسم الصنف (عرض فقط، الاسم المخزّن في الداتابيز ما بيتغيرش) */
+const FULLNAME={'المقشطاط':1}; /* أصناف بتتكتب باسمها الكامل من غير اسم القسم */
 const SECPREFIX={'qeshtota':'قشطوطة','qeshtota-rz':'قشطوطة رز بلبن','koshary':'كشري','fetta':'فتة','rz':'رز بلبن','farfousha':'فرفوشة','modala':'مدلعة','ambaleh':'أمباليه','slanketeh':'سلانكتيه','om-ali':'طواجن أم علي','saada':'طواجن السعادة','happy':'هابي كيك','despacito':'ديسباسيتو','wika':'كيكة ويكا','konafa':'كنافة','basbousa':'بسبوسة','mishkal':'مشكل'};
 function secLabel(sid, raw){
   const p=SECPREFIX[sid];
   if(!p) return {pre:'', name:String(raw), full:String(raw)};
   let t=String(raw);
   if(t.replace(/^ال/,'')===p) return {pre:'', name:t, full:t};
+  if(FULLNAME[t]) return {pre:'', name:t, full:t};
   if(sid==='mishkal') t=t.replace(/^ال/,'');
   return {pre:p, name:t, full:p+' '+t};
 }
@@ -289,9 +291,9 @@ var SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 
 
 <script>
-/* صنف جديد: القشطوطة — بيتضاف فوق قسم قشطوطة بعد ما المنيو الحي يتحمّل */
+/* صنف جديد: المقشطاط — بيتضاف فوق قسم قشطوطة بعد ما المنيو الحي يتحمّل */
 (function(){
-  var NAME='القشطوطة', PRICE=120, PH='qeshtota-new.webp';
+  var NAME='المقشطاط', PRICE=120, PH='qeshtota-new.webp';
   function ensure(){
     if(typeof DATA==='undefined'||!DATA||!DATA.sections) return false;
     var s=null;
