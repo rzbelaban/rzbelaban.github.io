@@ -1,15 +1,15 @@
 {
  "id": "./",
- "name": "رز بلبن | اطلب أونلاين",
+ "name": "رز بلبن | قائمة الأسعار",
  "short_name": "رز بلبن",
- "description": "رز بلبن | اطلب أونلاين",
+ "description": "قائمة أسعار رز بلبن",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "lang": "ar",
  "dir": "rtl",
- "background_color": "#f5f8ff",
+ "background_color": "#1b3fc9",
  "theme_color": "#1b3fc9",
  "icons": [
   {
@@ -19,13 +19,13 @@
    "purpose": "any"
   },
   {
-   "src": "https://rzbelaban.github.io/app/icon-512.png",
+   "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "https://rzbelaban.github.io/app/icon-maskable-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
