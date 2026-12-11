@@ -518,7 +518,8 @@ function moApply(d){
   if(d.branch.freeOver!==undefined&&d.branch.freeOver!==null)FREE_OVER=d.branch.freeOver;
   if(d.branch.phones&&d.branch.phones.length)BRANCH.phones=d.branch.phones;
  }
- ITEMS={};
+ SECTIONS.forEach(function(s){s.items=moMergeSizes(s.items)});
+ITEMS={};
  SECTIONS.forEach(function(s){s.items.forEach(function(it,i){
    if(it&&it.mrg){it.sizes.forEach(function(z){ITEMS[z.db]={id:z.db,db:z.db,name:it.name+' — '+z.label,label:it.name+' · '+z.label,price:z.price,soon:it.soon,bk:it.bk,ph:it.ph,sec:s.title,wt:false}});return}
    ITEMS[s.id+'-'+i]={id:s.id+'-'+i,db:it.db||s.id+'-'+i,name:it[0],price:it[1],soon:!!it[2],bk:!!it[3],ph:!!it[4],sec:s.title,wt:s.wt}})});
@@ -684,7 +685,7 @@ function sections(){
  const chips=SECTIONS.map(s=>`<button class="chip${s.id===cur&&!q?' on':''}" data-chip="${s.id}">${s.title}<i>${s.items.length}</i></button>`).join('');
  let body='';
  if(q){const r=Object.values(ITEMS).filter(i=>i.name.includes(q));body=r.length?r.map(itemHTML).join(''):`<div class="empty">مفيش صنف بالاسم ده</div>`}
- else{const s=SECTIONS.find(x=>x.id===cur);body=s.items.map((_,i)=>itemHTML(ITEMS[s.id+'-'+i])).join('')}
+ else{const s=SECTIONS.find(x=>x.id===cur);body=s.items.map((it,i)=>itemHTML(it&&it.mrg?it:ITEMS[s.id+'-'+i])).join('')}
  $('#p-sections').innerHTML=`<label class="search" style="margin-top:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#445aaf" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" value="${q.replace(/"/g,'')}" placeholder="دوّر على صنف…" autocomplete="off"></label><div class="chips">${chips}</div><div class="sec" style="margin-top:8px">${body}</div>`;
  const si=$('#sq');si.addEventListener('input',e=>{q=e.target.value.trim();const pos=e.target.selectionStart;sections();const n=$('#sq');n.focus();n.setSelectionRange(pos,pos)});
 }
