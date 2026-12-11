@@ -1,5 +1,5 @@
 // رز بلبن — لوحة الطلبات: عامل خدمة مستقل بنطاق /orders/ بس (مش بيلمس /app/ ولا الصفحات التانية).
-const CACHE = 'rzb-orders-v11';
+const CACHE = 'rzb-orders-v12';
 const SHELL = ['/orders/', '/orders/index.html', '/orders/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
